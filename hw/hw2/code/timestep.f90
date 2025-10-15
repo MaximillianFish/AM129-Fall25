@@ -27,16 +27,21 @@ contains
     real (fp) :: acc_new(2,2)
     
     !!! Step 2a: Velocity at current state
-
+      !mom = vel*mass 
+      !vel = mom/mass
+    vel(:,1) = mom_old(:,1)/mass(1)
+    vel(:,2) = mom_old(:,2)/mass(2)
 
     
     ! Acceleration at current state
     acc_old = compute_acceleration(mass,pos_old)
     
     !!! Step 2b: Update position
-    
+    pos_new(:,:) = pos_old(:,:) + dt*vel(:,:) + (dt**2)*acc_old(:,:)/2
 
     !!! Step 2c: Recalculate acceleration and update velocity
+    acc_new = compute_acceleration(mass(:),pos_new(:,:))
+    vel(:,:) = vel(:,:) + dt*(acc_old(:,:) + acc_new(:,:))/2
 
 
     ! update momentum from new velocity
@@ -51,21 +56,25 @@ contains
     real (fp) :: acc(2,2)                ! Output acceleration of each particle
     
     !!! Step 1a: Local variables
-
+    real (fp) :: dist
+    real (fp) :: force(2)
 
     
 
     !!! Step 1b: Find the distance between particles
-    
+    dist = SQRT((pos(1,2)-pos(1,1))**2 + (pos(2,2)-pos(2,1))**2)
+      !reasoning behind this is listed in my notes.md file
 
     ! Calculate force from inverse square law
     ! Notice that there is an extra power of dist in the denominator
     ! This converts (pos(:,2) - pos(:,1)) to a unit vector
     
-    ! force = mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
+     force = mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
+      !force on particle 2 is -force
 
     !!! Step 1c: Scale force to get accelerations
-
+    acc(:,1) = force/mass(1)
+    acc(:,2) = -force/mass(2)
     
     
   end function compute_acceleration

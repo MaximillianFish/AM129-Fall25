@@ -13,11 +13,13 @@ program orbits
   !!! Step 1
 
   ! Give all particles initial mass, position, and momentum
-  real (fp) :: tFinal, dt
-  real (fp) :: mass(2)
-  real (fp) :: dimension(1, 1,nSteps+1) :: pos , mom
+  real (kind=fp) :: tFinal, dt
+  real (kind=fp) :: mass(2)
+  !real (fp), dimension(2, 2,nSteps+1) :: pos , mom
+  real(kind=fp), allocatable, dimension(:,:,:) :: pos, mom
+  allocate(pos(2, 2, nSteps), mom(2, 2, nSteps))
 
-  tFinal = 50.;
+  tFinal = 50.0_fp;
   dt = tFinal/nSteps;
 
   call set_ics()
@@ -44,12 +46,10 @@ contains
     pos(:,1,1) = (/0.0_fp,0.0_fp/)
     mom(:,1,1) = mass(1)*(/0.0_fp,0.0_fp/)
 
-    pos(:,1,1) = (/0.0_fp,0.0_fp/)
-    mom(:,1,1) = mass(1)*(/0.0_fp,0.0_fp/)
-
     
     ! Second particle position and momentum
-
+    pos(:,2,1) = (/0.0_fp,-1.0_fp/)
+    mom(:,2,1) = mass(2)*(/1.0_fp,0.0_fp/)
 
     
   end subroutine set_ics

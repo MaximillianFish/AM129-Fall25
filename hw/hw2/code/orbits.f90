@@ -8,7 +8,7 @@ program orbits
 
   implicit none
   
-  integer, parameter :: nSteps = 1000  ! Number of time steps to use
+  integer, parameter :: nSteps = 10000  ! Number of time steps to use
   integer :: nT                        ! Loop variable for time updates
   !!! Step 1
 
@@ -28,7 +28,7 @@ program orbits
    !googled about variable array sizes, said i need to declare them at runtime
 
 
-  tFinal = 50.0_fp;
+  tFinal = 5000.0_fp;
   dt = tFinal/nSteps;
 
   call set_ics()
@@ -47,18 +47,18 @@ contains
     implicit none
     !!! Step 2
     ! Set particle masses
-    mass = (/1.0_fp,0.01_fp/)
+    mass = (/333.0_fp,0.001_fp/)
     
 
     
     ! First particle position and momentum
     pos(:,1,1) = (/0.0_fp,0.0_fp/)
-    mom(:,1,1) = mass(1)*(/0.0_fp,0.0_fp/)
+    mom(:,1,1) = mass(1)*(/0.00_fp,0.0_fp/)
 
     
     ! Second particle position and momentum
-    pos(:,2,1) = (/0.0_fp,-1.0_fp/)
-    mom(:,2,1) = mass(2)*(/1.0_fp,0.0_fp/)
+    pos(:,2,1) = (/0.0_fp,-149000.0_fp/)
+    mom(:,2,1) = mass(2)*(/107.208_fp,0.0_fp/)
 
     
   end subroutine set_ics

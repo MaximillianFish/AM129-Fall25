@@ -13,11 +13,20 @@ program orbits
   !!! Step 1
 
   ! Give all particles initial mass, position, and momentum
-  real (kind=fp) :: tFinal, dt
-  real (kind=fp) :: mass(2)
+  real (fp) :: tFinal, dt
+  real (fp) :: mass(2)
+
+  real(fp), allocatable, dimension(:,:,:) :: pos, mom
+  allocate(pos(2,2,nSteps), mom(2,2,nSteps))
+  pos = 0.0_fp
+  mom = 0.0_fp
+
+
   !real (fp), dimension(2, 2,nSteps+1) :: pos , mom
-  real(kind=fp), allocatable, dimension(:,:,:) :: pos, mom
-  allocate(pos(2, 2, nSteps), mom(2, 2, nSteps))
+  !real (fp), dimension(2,2,nSteps) :: pos, mom
+  ! allocate(pos(2, 2, nSteps), mom(2, 2, nSteps))
+   !googled about variable array sizes, said i need to declare them at runtime
+
 
   tFinal = 50.0_fp;
   dt = tFinal/nSteps;

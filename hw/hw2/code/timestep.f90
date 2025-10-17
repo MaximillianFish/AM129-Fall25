@@ -54,6 +54,8 @@ contains
     real (fp), intent(in) :: mass(2)     ! Mass of each particle
     real (fp), intent(in) :: pos(2,2)    ! Position of each particle
     real (fp) :: acc(2,2)                ! Output acceleration of each particle
+
+    real(fp), parameter :: G = 6.67430e-11_fp !adding in G for earth sun simulation
     
     !!! Step 1a: Local variables
     real (fp) :: dist
@@ -68,8 +70,8 @@ contains
     ! Calculate force from inverse square law
     ! Notice that there is an extra power of dist in the denominator
     ! This converts (pos(:,2) - pos(:,1)) to a unit vector
-    
-     force = mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
+
+     force = G * mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
       !force on particle 2 is -force
 
     !!! Step 1c: Scale force to get accelerations

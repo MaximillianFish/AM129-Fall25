@@ -42,7 +42,7 @@ contains
     !!! Step 2c: Recalculate acceleration and update velocity
     acc_new = compute_acceleration(mass(:),pos_new(:,:))
     vel(:,:) = vel(:,:) + dt*(acc_old(:,:) + acc_new(:,:))/2
-
+v_1 = v_0 + dt(a_0-a_1)/2
 
     ! update momentum from new velocity
     mom_new(:,1) = mass(1)*vel(:,1)

@@ -52,8 +52,8 @@ contains
     real (fp) :: earthMass, sunMass, earthDistance, earthSpeed
 
 
-    earthMass = 5.97219e24_fp
-    sunMass   = 1.9891e30_fp
+    earthMass = 5.97219e24_fp !km
+    sunMass   = 1.9891e30_fp !km
     earthDistance = 1.496e11_fp !m
     earthSpeed = 2.978e4_fp !m/s
     !tFinal = 3.156e7_fp !one year in seconds

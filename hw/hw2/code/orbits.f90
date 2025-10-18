@@ -26,9 +26,11 @@ program orbits
   !real (fp), dimension(2,2,nSteps) :: pos, mom
   ! allocate(pos(2, 2, nSteps), mom(2, 2, nSteps))
    !googled about variable array sizes, said i need to declare them at runtime
+  !old code from trying to make it work
 
 
-  tFinal = 3.156e7_fp !one year in seconds
+  !tFinal = 50
+  tFinal = 3.156e7_fp*100.0_fp !one year in seconds
   dt = tFinal/nSteps;
 
   call set_ics()
@@ -57,17 +59,20 @@ contains
     !tFinal = 3.156e7_fp !one year in seconds
 
     mass = (/sunMass,earthMass/)
+    !mass = (/1.0_fp,0.01_fp/)
     
 
     
     ! First particle position and momentum
     pos(:,1,1) = (/0.0_fp,0.0_fp/)
-    mom(:,1,1) = mass(1)*(/0.00_fp,0.0_fp/)
+    mom(:,1,1) = mass(1)*(/0.0_fp,0.0_fp/)
 
     
     ! Second particle position and momentum
     pos(:,2,1) = (/0.0_fp,earthDistance/)
     mom(:,2,1) = mass(2)*(/earthSpeed,0.0_fp/)
+    ! pos(:,2,1) = (/0.0_fp,-1.0_fp/)
+    ! mom(:,2,1) = mass(2)*(/1.0_fp,0.0_fp/)
 
     
   end subroutine set_ics

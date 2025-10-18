@@ -71,8 +71,10 @@ contains
     ! Notice that there is an extra power of dist in the denominator
     ! This converts (pos(:,2) - pos(:,1)) to a unit vector
 
-     force = G * mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
-      !force on particle 2 is -force
+    force = G * mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
+    !force = mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
+
+    !force on particle 2 is -force
 
     !!! Step 1c: Scale force to get accelerations
     acc(:,1) = force/mass(1)

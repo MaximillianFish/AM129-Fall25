@@ -1,0 +1,12 @@
+Total: 20/20
+Comments:
+
+### Q1-Q4: These questions were not graded.
+
+### Q5 creating the git repository itself: 10/10
+
+### Q6 creating and modifying files:        4/4
+
+### Q7 branching and merging:               2/2
+
+### Q8 .gitignore file:                     4/4

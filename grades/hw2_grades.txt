@@ -1,0 +1,51 @@
+# Total: 25/25
+comments: 
+
+## Code score:  (out of 10 points total)
+
+### Code compiles without errors ------------------------------> 2/2
+
+### Code runs without any runtime errors ----------------------> 1/1
+
+### set_ics is valid ------------------------------------------> 2/2
+
+### take_step is correctly written ----------------------------> 3/3
+
+### compute_acceleration is correct ---------------------------> 2/2
+
+====================================================================
+
+## Report score:  (out of 10 points total)
+
+### Why real (fp) works ---------------------------------------> 1/1
+
+### Separation of duties between orbits.f90 and timestep.f90 --> 1/1
+
+### Increasing number of particles in simulation --------------> 2/2
+
+### Changing from 2D to 3D ------------------------------------> 1/1
+
+### Figures for all three configurations ----------------------> 2/2
+
+### Total momentum=0 calculations -----------------------------> 2/2
+
+### Compile flags description ---------------------------------> 1/1
+
+====================================================================
+
+## Video:  (out of 5 points total)
+     Delete this section and grade the assignment out of 20 if
+     the student submitted a presentation ticket. Otherwise
+     put the code+report score into the main hw2 canvas assignment
+     and the score from this section into the video/presentation
+     canvas assignment.
+
+### Demonstrate how to compile the code -----------------------> 1/1
+
+### Demonstrate how to execute the code -----------------------> 1/1
+
+### Demonstrate how to plot the results -----------------------> 1/1 
+
+### Explain their plot ----------------------------------------> 1/1
+
+### Describe relevant math and physics in the code ------------> 1/1

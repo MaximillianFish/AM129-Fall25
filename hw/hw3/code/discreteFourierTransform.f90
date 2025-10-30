@@ -37,7 +37,7 @@ contains
         real (fp), intent(in out) :: T(size(x),size(x))
         
         ! Local variables
-        integer :: N, i
+        integer :: N, i, j
         real (fp) :: om, dx
         
         ! Set sizes and base wavenumber
@@ -55,7 +55,46 @@ contains
         end do
         
         !! !! === 2. Add your code to fill T here
-        
+        !coloum major, so setting first row to 1/n requires more than just "filling in first row"
+        !when i is even value should be 2/N * (cos(k(i)*x))
+            !final even row value should be 1/N * (cos(k(i)*x))
+        !when i is odd (starting at 3) value should be 2/N * (sin(k(i)*x))
+
+        do i=1, N, 1
+            if(mod(i,2)==0) then !even rows
+                T(i,:) = (2*(cos(k(i)*x)))/N
+                T(i,N) = T(i,N)*2.0
+            end if
+            if(mod(i,2) /= 0) then !odd rows
+                T(i,:) = (2*(sin(k(i)*x)))/N
+                if(i==1) then
+                    T(i,:) = 1.0/N !set whole first row to 1/N
+                end if
+            end if
+        end do
+
+
+
+
+        !!incorrect code. I thought it was iterating difrently becuase of fortran saving stuff in memory a certain way.
+        !!also seeing how to make it simpler and work properly
+        ! do i=1,N,1 !iterates over coloums
+        !     do j=1,N,1 !iterates over rows in that coloumn
+        !         if(mod(j,2) == 0) then !even row
+        !             T(i,j) = (2*(cos(k(i)*x)))/N
+        !             if((i+2) >= N) then !checks if its the last even row
+        !                 T(i,j) = (cos(k(i)*x))/N !if its the last even row overwrite to correct form
+        !             end if
+        !         end if
+        !         if(mod(j,2) /= 0) then !odd row
+        !             T(i,j) = (2*(sin(k(i)*x)))/N
+        !             if(j == 1) then
+        !                 T(i,j) = 1.0/N !if first row overwrite to be 1/N
+        !             end if
+        !         end if
+        !     end do
+        ! end do
+
         
     end subroutine discreteFourierTransform_TransMat
     

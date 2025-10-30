@@ -1,0 +1,19 @@
+run_name = 'default'
+
+tFinal = 50.0
+nSteps = 1000
+nDim = 2
+
+# particle 1 mass and initial conditions
+mass1 = 1.0
+x_position_1_initial = 0.0
+y_position_1_initial = 0.0
+x_velocity_1_initial = 0.0
+y_velocity_1_initial = 0.0
+
+# particle 2 mass and initial conditions
+mass2 = 0.01
+x_position_2_initial = 0.0
+y_position_2_initial = -1.0
+x_velocity_2_initial = 1.0
+y_velocity_2_initial = 0.0

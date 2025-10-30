@@ -16,6 +16,8 @@ module problemsetup
     public :: problemsetup_Init
     public :: exact_sol
     
+    public :: forcing
+    
 contains
     
     !! !! === 1. Exact solution for the BVP
@@ -26,6 +28,12 @@ contains
     end function exact_sol
     
     !! !! === 2. Forcing function for the given boundary value problem
+    elemental function forcing(x) result(sol)
+        real (fp), intent(in) :: x
+        real (fp) :: sol
+        sol = (1+sin(x)-(cos(x)**2)) + exp(cos(3*x))*(9*(sin(3*x)**2)-9*cos(3*x)-1)
+    end function forcing
+
     
     ! subroutine: problemsetup_Init
     ! purpose: Set module variables to values defined in an input file

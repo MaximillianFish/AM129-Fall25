@@ -8,9 +8,25 @@ module discreteFourierTransform
     implicit none
     
 contains
+
+    ! elemental function exact_sol(x) result(sol)
+    !     real (fp), intent(in) :: x
+    !     real (fp) :: sol
+    !     sol = exp(sin(x)) - exp(cos(3*x))
+    ! end function exact_sol
     
     !! !! === 1. function: matvecprod
-    
+    function matvecprod(A,x) result(y)
+        real (fp), allocatable, intent(in) :: A(:,:), x(:)
+        real (fp), dimension(size(A,1)) :: y
+        integer (fp) :: tracker
+
+        do tracker = 1, size(A, DIM=2), 1
+            y = A(:,tracker) * x(tracker)
+        end do
+
+
+    end function matvecprod
     ! function: discreteFourierTransform_TransMat
     ! purpose: Fill transformation matrix for a discrete Fourier transform
     !          on a given domain, and return compatible set of wavenumbers

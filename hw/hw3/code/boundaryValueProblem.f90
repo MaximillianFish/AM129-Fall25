@@ -28,10 +28,11 @@ program boundaryValueProblem
     call allocate_data()
 
     !! !! === 2. Set up physical domain
-    dx = 2*pi/N
+    dx = 2.0*pi/N
     do i=1,N,1
-        x(i)=x(i-1)*dx
+        x(i)= (i-1)*dx
     end do
+
     !! !! === 3. Fill in the forcing vector
     f = forcing(x)
     !! !! === 4. Fill in k and T

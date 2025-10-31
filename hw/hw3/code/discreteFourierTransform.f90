@@ -17,12 +17,13 @@ contains
     
     !! !! === 1. function: matvecprod
     function matvecprod(A,x) result(y)
-        real (fp), allocatable, intent(in) :: A(:,:), x(:)
+        real (fp), intent(in) :: A(:,:), x(:)
         real (fp), dimension(size(A,1)) :: y
-        integer (fp) :: tracker
+        integer :: j
+        y=0.0
 
-        do tracker = 1, size(A, DIM=2), 1
-            y = A(:,tracker) * x(tracker)
+        do j = 1, size(A, DIM=2), 1
+            y = y + A(:,j) * x(j)
         end do
 
 
@@ -60,18 +61,34 @@ contains
             !final even row value should be 1/N * (cos(k(i)*x))
         !when i is odd (starting at 3) value should be 2/N * (sin(k(i)*x))
 
-        do i=1, N, 1
+
+        !first row all set to 1/N
+        T(1,:) = 1.0/N
+
+        do i=2, N, 1
             if(mod(i,2)==0) then !even rows
-                T(i,:) = (2*(cos(k(i)*x)))/N
-                T(i,N) = T(i,N)*2.0
-            end if
-            if(mod(i,2) /= 0) then !odd rows
-                T(i,:) = (2*(sin(k(i)*x)))/N
-                if(i==1) then
-                    T(i,:) = 1.0/N !set whole first row to 1/N
+                T(i,:) = (2.0*(cos(k(i)*x)))/N
+                if(i==N .or. i+2>N) then !last even row
+                    T(i,:) = (cos(k(i)*x))/N !overwrite to correct form
                 end if
             end if
+            if(mod(i,2) /= 0) then !odd rows
+                T(i,:) = (2.0*(sin(k(i)*x)))/N
+            end if
         end do
+
+        ! do i=1, N, 1
+        !     if(mod(i,2)==0) then !even rows
+        !         T(i,:) = (2*(cos(k(i)*x)))/N
+        !         T(i,N) = T(i,N)*2.0
+        !     end if
+        !     if(mod(i,2) /= 0) then !odd rows
+        !         T(i,:) = (2*(sin(k(i)*x)))/N
+        !         if(i==1) then
+        !             T(i,:) = 1.0/N !set whole first row to 1/N
+        !         end if
+        !     end if
+        ! end do
 
 
 
@@ -105,12 +122,14 @@ contains
         real (fp), intent(in out) :: Tinv(size(x),size(x))
         integer (fp) :: j
         
-        do j=1, size(x), 1
-            Tinv(:,j) = 1
+        !first column all set to 1
+        Tinv(:,1) = 1.0
+
+        do j=2, size(x), 1
             if(mod(j,2)==0) then !even
                 Tinv(:,j) = cos(k(j)*x)
             end if
-            if(mod(j,2) /= 0 .and. j>1) then
+            if(mod(j,2) /= 0) then
                 Tinv(:,j) = sin(k(j)*x)
             end if
         end do

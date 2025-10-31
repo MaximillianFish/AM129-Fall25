@@ -37,7 +37,7 @@ contains
         real (fp), intent(in out) :: T(size(x),size(x))
         
         ! Local variables
-        integer :: N, i, j
+        integer :: N, i
         real (fp) :: om, dx
         
         ! Set sizes and base wavenumber
@@ -99,5 +99,22 @@ contains
     end subroutine discreteFourierTransform_TransMat
     
     !! !! === 3. subroutine: discreteFourierTransform_InvTransMat
+    subroutine discreteFourierTransform_InvTransMat(x,k,Tinv)
+        real (fp), intent(in) :: x(:)
+        real (fp), intent(in) :: k(size(x))
+        real (fp), intent(in out) :: Tinv(size(x),size(x))
+        integer (fp) :: j
+        
+        do j=1, size(x), 1
+            Tinv(:,j) = 1
+            if(mod(j,2)==0) then !even
+                Tinv(:,j) = cos(k(j)*x)
+            end if
+            if(mod(j,2) /= 0 .and. j>1) then
+                Tinv(:,j) = sin(k(j)*x)
+            end if
+        end do
+
+    end subroutine discreteFourierTransform_InvTransMat
     
 end module discreteFourierTransform

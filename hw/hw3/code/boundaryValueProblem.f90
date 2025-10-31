@@ -5,6 +5,8 @@ program boundaryValueProblem
     use utility, only: fp, pi
     !! !! === 1. import the required data, subroutines, and functions
     !! !!       from problemsetup.f90 and discreteFourierTransform.f90 here.
+    use discreteFourierTransform, only: matvecprod,discreteFourierTransform_InvTransMat,discreteFourierTransform_TransMat
+    use problemsetup, only: N, outFile, exact_sol, forcing, problemsetup_Init
 
     implicit none
 
@@ -26,19 +28,22 @@ program boundaryValueProblem
     call allocate_data()
 
     !! !! === 2. Set up physical domain
-    
+    dx = 2*pi/N
+    do i=1,N,1
+        x(i)=x(i-1)*dx
+    end do
     !! !! === 3. Fill in the forcing vector
-    
+    f = forcing(x)
     !! !! === 4. Fill in k and T
-    
+    call discreteFourierTransform_TransMat(x,k,T)
     !! !! === 5. Fill in Tinv
-    
+    call discreteFourierTransform_InvTransMat(x,k,Tinv)
     !! !! === 6. Set ft = T*f using matvecprod
-    
+    ft = matvecprod(T,f)
     !! !! === 7. Apply wavenumber scaling
-    
+    ft = ft/(1+k**2)
     !! !! === 8. Set u = Tinv*ft using matvecprod
-    
+    u = matvecprod(Tinv, ft)
     ! Reports the maximum error and writes out the data file
     print *, "Err: ", calculate_error()
 

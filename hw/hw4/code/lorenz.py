@@ -22,6 +22,10 @@ def solveEnsemble(y0_ens,t0,tf):
     sol_list = []
 
     # == Your code here ==
+    for n in range(y0_ens.shape[0]):
+        sol = solve_ivp(rtol=1.e-8,atol=1.e-10)
+        sol_list.append(sol.y)
+        sol = solve_ivp(lorenz,(t0,tf),y0,t_eval=t_eval) #line 28 from scipi. unsure what y0 is for our case
 
     return t_eval,sol_list
 
@@ -33,7 +37,13 @@ def ensembleStats(sol_list):
     y_std = np.zeros_like(sol_list[0])
 
     # == Your code here ==
-
+    for i in sol_list:
+        y_mean[i] = sol_list[i]
+    y_mean = y_mean/nEnsemble
+    
+    for i in sol_list:
+        y_std = sqrt((1/(nEnsemble-1)) * <unsure> ) # how to sum over everything like needed w/out loop
+    
     return y_mean,y_std
 
     
@@ -43,6 +53,10 @@ def ensembleDistance(sol_list):
     dist = []
     
     # == Your code here ==
+    for i in range(nEnsemble):
+        for j in range(i):
+            diff = sol_list[i] - sol_list[j]
+            dist.append( < Code to take norms of columns of diff... > )
 
     return dist
 

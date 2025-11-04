@@ -8,6 +8,8 @@ if __name__ == "__main__":
     y = np.sort(x)[::-1]
     # print(y)
     # print(x)
-    for i in range(len(x)):
-        ans += (x[i]+y[i])/2
+    # for i in range(len(x)):
+    #     ans += (x[i]+y[i])/2
+    # print(ans)
+    ans = (sum(x)+sum(y))/2
     print(ans)

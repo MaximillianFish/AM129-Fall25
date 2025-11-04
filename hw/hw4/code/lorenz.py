@@ -23,9 +23,14 @@ def solveEnsemble(y0_ens,t0,tf):
 
     # == Your code here ==
     for n in range(y0_ens.shape[0]):
-        sol = solve_ivp(rtol=1.e-8,atol=1.e-10)
+        sol = solve_ivp(lorenz,(t0,tf),y0_ens[n],t_eval=t_eval, rtol=1.e-8,atol=1.e-10) 
+        #line 28 from scipi. unsure what y0 is for our case, using y0_ens for now
+        # sol = solve_ivp(lorenz, rtol=1.e-8,atol=1.e-10)
+        
+            ### error was about passing in something larger than a 1d array. Noticed i was passing in all of y0_ens
+            ### when just one part is the 1D array the function call needs
+            
         sol_list.append(sol.y)
-        sol = solve_ivp(lorenz,(t0,tf),y0,t_eval=t_eval) #line 28 from scipi. unsure what y0 is for our case
 
     return t_eval,sol_list
 
@@ -33,16 +38,26 @@ def solveEnsemble(y0_ens,t0,tf):
 # Find mean and standard deviations of the ensemble as functions of time
 def ensembleStats(sol_list):
     nEnsemble = len(sol_list)
+    #print("len(sol_list) =", len(sol_list))
     y_mean = np.zeros_like(sol_list[0])
     y_std = np.zeros_like(sol_list[0])
 
     # == Your code here ==
-    for i in sol_list:
-        y_mean[i] = sol_list[i]
+    for i in range(len(sol_list)):
+        y_mean += sol_list[i] #aparently dont need to index y_mean since its a numpy array not a list
     y_mean = y_mean/nEnsemble
     
-    for i in sol_list:
-        y_std = sqrt((1/(nEnsemble-1)) * <unsure> ) # how to sum over everything like needed w/out loop
+    for i in range(len(sol_list)):
+        y_std += (sol_list[i] - y_mean)**2
+    y_std = np.sqrt((y_std/(nEnsemble-1)))
+    
+    # for i in range(len(sol_list)):
+    #     y_mean[i] = sol_list[i]
+    # y_mean = y_mean/nEnsemble
+    
+    # for i in sol_list:
+    #     y_std[i] = (sol_list[i] - y_mean)**2
+    # y_std = np.sqrt((1/(nEnsemble-1)) * y_std )
     
     return y_mean,y_std
 
@@ -56,7 +71,7 @@ def ensembleDistance(sol_list):
     for i in range(nEnsemble):
         for j in range(i):
             diff = sol_list[i] - sol_list[j]
-            dist.append( < Code to take norms of columns of diff... > )
+            dist.append(np.linalg.norm(diff, axis=0)) #< Code to take norms of columns of diff... >
 
     return dist
 

@@ -31,7 +31,7 @@ contains
     elemental function forcing(x) result(sol)
         real (fp), intent(in) :: x
         real (fp) :: sol
-        sol = (1+sin(x)-(cos(x)**2)) + exp(cos(3*x))*(9*(sin(3*x)**2)-9*cos(3*x)-1)
+        sol = exp(sin(x))*(1+sin(x)-(cos(x)**2)) + exp(cos(3*x))*(9*(sin(3*x)**2)-9*cos(3*x)-1)
     end function forcing
 
     

@@ -187,7 +187,7 @@ def plotPhaseDivergence(t_eval, sol_list):
     
     #show initial points to show how similar they start off
     ax.plot(sol_i[0,0], sol_i[2,0], 'o')
-    ax.plot(sol_j[0,0], sol_j[2,0], 'o')
+    ax.plot(sol_j[0,0], sol_j[2,0], 'g')
     
     # Labels and title
     ax.set_xlabel('x')
@@ -195,25 +195,27 @@ def plotPhaseDivergence(t_eval, sol_list):
     ax.set_title('Phase-space divergence: x vs z')
     ax.grid(True)
     ax.legend()
-    
-    #adding arrows to show direction of movement (ended up not being super useful)
-    stride = 50
 
-    #for i
-    xi = sol_i[0][::stride]
-    zi = sol_i[2][::stride]
-    dx_i = np.diff(sol_i[0])[::stride]
-    dz_i = np.diff(sol_i[2])[::stride]
+###start area to comment out arrows
+    # #adding arrows to show direction of movement (ended up not being super useful)
+    # stride = 50
 
-    ax.quiver(xi, zi, dx_i, dz_i, angles='xy', scale_units='xy', scale=1)
+    # #for i
+    # xi = sol_i[0][::stride]
+    # zi = sol_i[2][::stride]
+    # dx_i = np.diff(sol_i[0])[::stride]
+    # dz_i = np.diff(sol_i[2])[::stride]
 
-    #for j
-    xj = sol_j[0][::stride]
-    zj = sol_j[2][::stride]
-    dx_j = np.diff(sol_j[0])[::stride]
-    dz_j = np.diff(sol_j[2])[::stride]
+    # ax.quiver(xi, zi, dx_i, dz_i, angles='xy', scale_units='xy', scale=1)
 
-    ax.quiver(xj, zj, dx_j, dz_j, angles='xy', scale_units='xy', scale=1)
+    # #for j
+    # xj = sol_j[0][::stride]
+    # zj = sol_j[2][::stride]
+    # dx_j = np.diff(sol_j[0])[::stride]
+    # dz_j = np.diff(sol_j[2])[::stride]
+
+    # ax.quiver(xj, zj, dx_j, dz_j, angles='xy', scale_units='xy', scale=1)
+###End area to comment out arrows
 
     #save figure to new file
     fig.tight_layout()

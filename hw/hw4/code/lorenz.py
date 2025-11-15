@@ -24,13 +24,15 @@ def solveEnsemble(y0_ens,t0,tf):
     # == Your code here ==
     for n in range(y0_ens.shape[0]):
         sol = solve_ivp(lorenz,(t0,tf),y0_ens[n],t_eval=t_eval, rtol=1.e-8,atol=1.e-10) 
-        #line 28 from scipi. unsure what y0 is for our case, using y0_ens for now
-        # sol = solve_ivp(lorenz, rtol=1.e-8,atol=1.e-10)
-        
-            ### error was about passing in something larger than a 1d array. Noticed i was passing in all of y0_ens
-            ### when just one part is the 1D array the function call needs
-            
         sol_list.append(sol.y)
+
+###NOTES
+    #line 28 from scipi. unsure what y0 is for our case, using y0_ens for now
+    # sol = solve_ivp(lorenz, rtol=1.e-8,atol=1.e-10)
+    
+    # error was about passing in something larger than a 1d array. Noticed i was passing in all of y0_ens
+    # when just one part is the 1D array the function call needs
+###END NOTES
 
     return t_eval,sol_list
 
@@ -51,6 +53,7 @@ def ensembleStats(sol_list):
         y_std += (sol_list[i] - y_mean)**2
     y_std = np.sqrt((y_std/(nEnsemble-1)))
     
+###OLD CODE 
     # for i in range(len(sol_list)):
     #     y_mean[i] = sol_list[i]
     # y_mean = y_mean/nEnsemble
@@ -58,12 +61,16 @@ def ensembleStats(sol_list):
     # for i in sol_list:
     #     y_std[i] = (sol_list[i] - y_mean)**2
     # y_std = np.sqrt((1/(nEnsemble-1)) * y_std )
-    
+###OLD CODE OVER 
+
     return y_mean,y_std
 
     
 # Generate distances from each pair of solutions
+
 def ensembleDistance(sol_list):
+    holder = 0
+    answer = []
     nEnsemble = len(sol_list)
     dist = []
     
@@ -71,7 +78,8 @@ def ensembleDistance(sol_list):
     for i in range(nEnsemble):
         for j in range(i):
             diff = sol_list[i] - sol_list[j]
-            dist.append(np.linalg.norm(diff, axis=0)) #< Code to take norms of columns of diff... >
+            dist.append(np.linalg.norm(diff,axis=0)) #< Code to take norms of columns of diff... >
+
 
     return dist
 
@@ -162,6 +170,57 @@ def plotDistances(t_eval,dist):
 
 
 # == Add one more plotting function here ==
+def plotPhaseDivergence(t_eval, sol_list):
+    #two trajectories to compare
+    i, j = 0, 1 #this is the first and second from the sol list, could pick any though
+    
+    #get each trajectory to plot
+    sol_i = sol_list[i]
+    sol_j = sol_list[j]
+    
+    #make new figure
+    fig, ax = plt.subplots(figsize=(8,6))
+    
+    #ploting x vs z for each trajectory (played around with x-y, y-z, found this was the most pretty)
+    ax.plot(sol_i[0], sol_i[2], label=f'Trajectory {i}')
+    ax.plot(sol_j[0], sol_j[2], label=f'Trajectory {j}')
+    
+    #show initial points to show how similar they start off
+    ax.plot(sol_i[0,0], sol_i[2,0], 'o')
+    ax.plot(sol_j[0,0], sol_j[2,0], 'o')
+    
+    # Labels and title
+    ax.set_xlabel('x')
+    ax.set_ylabel('z')
+    ax.set_title('Phase-space divergence: x vs z')
+    ax.grid(True)
+    ax.legend()
+    
+    #adding arrows to show direction of movement (ended up not being super useful)
+    stride = 50
+
+    #for i
+    xi = sol_i[0][::stride]
+    zi = sol_i[2][::stride]
+    dx_i = np.diff(sol_i[0])[::stride]
+    dz_i = np.diff(sol_i[2])[::stride]
+
+    ax.quiver(xi, zi, dx_i, dz_i, angles='xy', scale_units='xy', scale=1)
+
+    #for j
+    xj = sol_j[0][::stride]
+    zj = sol_j[2][::stride]
+    dx_j = np.diff(sol_j[0])[::stride]
+    dz_j = np.diff(sol_j[2])[::stride]
+
+    ax.quiver(xj, zj, dx_j, dz_j, angles='xy', scale_units='xy', scale=1)
+
+    #save figure to new file
+    fig.tight_layout()
+    plt.savefig('phase_divergence.png')
+    
+
+
     
 if __name__ == '__main__':
     # Number of solutions we'll generate
@@ -184,3 +243,4 @@ if __name__ == '__main__':
     plotDistances(t_eval,dist)
 
     # == Add one final call to your plotting function ==
+    plotPhaseDivergence(t_eval,sol_list)

@@ -1,4 +1,4 @@
-# Total (out of 25): 
+# Total (out of 25): 25
 
 ## Code score (out of 13 points total): 13
 ### solveEnsemble function --------------------------> score (out of 3): 3
@@ -23,7 +23,7 @@ Great report!!
 
 
 
-## Video/presentation (out of 5 points total):
+## Video/presentation (out of 5 points total): 5
 Awesome video. I love the detail and the slides. 
 I had actually never seen that formula for the
 Lyapunov exponent that you showed before, so thanks

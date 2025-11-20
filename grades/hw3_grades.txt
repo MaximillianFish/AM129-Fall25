@@ -1,0 +1,44 @@
+
+# Total: 25/25
+comments: 
+
+## Code score (out of 10 points total): 
+
+### Code compiles without errors -------------------> score (out of 1): 1
+
+### Code runs without any runtime errors -----------> score (out of 1): 1
+
+### Code gives correct error for N=21 --------------> score (out of 2): 2
+
+### matvecprod function ----------------------------> score (out of 2): 2
+
+### dft_TransMat subroutine ------------------------> score (out of 2): 2
+
+### dft_InvTransMat subroutine ---------------------> score (out of 2): 2
+
+
+
+## Report score (out of 10 points total): 
+
+### Real (fp) works and separation of duties -------> score (out of 1): 1
+
+### Discussion about allocatable and elemental -----> score (out of 1): 1
+
+### Double precision error values and discussion ---> score (out of 4): 4
+
+### Single precision error values and discussion ---> score (out of 2): 2
+
+### Conclusion -------------------------------------> score (out of 2): 2
+
+
+## Video/presentation:  (out of 5 points total)
+
+### Demonstrate how to compile the code -----------------------> 1/1
+
+### Demonstrate how to execute the code -----------------------> 1/1
+
+### Demonstrate how to plot the results -----------------------> 1/1 
+
+### Explain their plot ----------------------------------------> 1/1
+
+### Describe relevant math and physics in the code ------------> 1/1

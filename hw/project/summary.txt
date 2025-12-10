@@ -1,0 +1,13 @@
+﻿I picked project B. This project is about modeling how a quantity moves and spreads through a 1-D medium. We figure this out by solving the linear advection–diffusion equation numerically. I need to compare different finite-difference schemes to see how well they capture transport, smoothing, and stability under various conditions.
+
+My plan for this project is to:
+* Use fortran to solve the problem itself. This will be done by:
+   * Breaking it down into several easier to digest/work on parts
+      * Individual files are listed at the bottom of the project description PDF
+   * Comparing my code to publicly available versions (or TA/professor comments if publicly available code is difficult to find or interpret)
+   * Working problems out on paper, when possible, to internalize their functions better than I would internalize them if I were to just type out everything
+* Use Python to make a GUI to visualize what has just been simulated in the fortran files
+   * Individual plots I need to make are also described at the bottom of the project description PDF
+* Keep track of everything I do as I do it, so I can summarize it all in the final report
+   * I will keep track of all errors I get and brain blocks I encounter. This way, I can more easily describe what is going on through my brain as I work through this project.
+   * Then I will summarize everything I encountered and wrote

@@ -11,15 +11,15 @@ program advect_diff
     implicit none
 
 
-    logical :: steady
+    !logical :: steady
 
     !setup
     call initialize(32) !using 32 cells to start with
 
-    print *, "U is: ", u
-    !call upwind
-    call diffusion_solver_UPWIND(u,u_next)
-    print *, "U now is: ", u
+    !print *, "U is: ", u
+    ! !call upwind
+    call advection_solver_UPWIND(u,u_next)
+    ! print *, "U now is: ", u
 
 
 end program advect_diff

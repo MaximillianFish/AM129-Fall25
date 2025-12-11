@@ -1,62 +1,82 @@
-# Visualize the data files produced in the above simulation setups using Matplotlib.
-
-# Plots for Q (a): Produce one figure for each resolution N = 32, 128, each of which contains four subplots 
-# (using plt.subplots(2,2,i), i=1,2,3,4) to show the solution at times
-# t/tmax = {0, 0.2, 0.5, 0.8, 1}.
-
-# Plots for Q (f): Produce one figure for each resolution N = 32, 128, each of which has 6
-# subplots for the different advection scheme/initial condition combinations. In each subplot
-# show the initial and final profiles, at times t = 0 and t = tmax respectively, with different line
-# colors. Make this choice of line coloring consistent over all plots
-
-# Plot for Q (g): Produce one figure with two subplots, one for each initial condition. On each
-# subplot show the initial profile, and two final profiles. Of the two final profiles, one should
-# use ∆tadv = 0.9∆x/|a|, and the other should use ∆tadv = 1.2∆x/|a|.
-
-
-
-import matplotlib.pyplot as plt
-import glob
 import numpy as np
+import matplotlib.pyplot as plt
+import os
 
-# find all output files
-files = sorted(glob.glob("output_*.dat"))
-
-if not files:
-    print("No output files found! Run './Advect.ex' first.")
-    exit()
-
-plt.figure(figsize=(10, 6))
-
-# loop through files and plot
-for fname in files:
-    try:
-        data = np.loadtxt(fname)
-        x = data[:, 0]
-        u = data[:, 1]
+def plot_solution(filename, ax, label, color):
+    """
+    Reads a .dat file containing (x, u) data and plots it.
+    """
+    if not os.path.exists(filename):
+        print(f"Warning: File not found: {filename}")
+        return
         
-        # plot styling
-        if "0000" in fname:
-            label = "Initial (t=0)"
-            style = 'k--' #black dashed line for initial
-        elif "final" in fname:
-            label = "Final"
-            style = 'r-' #red solid line for final
-        else:
-            label = fname
-            style = '-' #regular line for intermediate steps
-            
-        plt.plot(x, u, style, label=label, alpha=0.7)
-        
-    except Exception as e:
-        print(f"Skipping {fname}: {e}")
+    # Data files contain x in column 0 and u in column 1
+    data = np.loadtxt(filename)
+    x = data[:, 0]
+    u = data[:, 1]
+    
+    ax.plot(x, u, label=label, color=color, linewidth=2)
+    
 
-# formatting
-plt.title("Simulation Results")
-plt.xlabel("Position (x)")
-plt.ylabel("Solution (u)")
-plt.legend()
-plt.grid(True)
-plt.savefig("solution_plot.png")
-print("Plot saved to solution_plot.png")
-plt.show()
+def visualize_diffusion_case(N=32):
+    """
+    Sets up the plot and calls plot_solution for the required time steps.
+    """
+    
+    # ----------------------------------------------------------------------
+    # 1. Define File Names
+    # ----------------------------------------------------------------------
+    
+    # Initial condition file (t/tmax=0)
+    initial_file = f'output_DIFFUSION{N}_t0.0.dat'
+    
+    # Since the simulation reached steady state very quickly (t/tmax ~ 0.014), 
+    # the 'final' file captures the steady state.
+    # NOTE: You may need to adjust this filename based on the exact output time 
+    # if your parameters change (e.g., 'output_DIFFUSION32_t0.2.dat', etc.)
+    final_file = f'output_DIFFUSION{N}_t0.01_final.dat'
+    
+    
+    # ----------------------------------------------------------------------
+    # 2. Plotting Setup
+    # ----------------------------------------------------------------------
+    
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    # Plot Initial Condition
+    plot_solution(initial_file, ax, label='Initial Condition (t=0)', color='red')
+    
+    # Plot Final Steady State Solution
+    plot_solution(final_file, ax, label=f'Steady State Solution (N={N})', color='blue', )
+    
+    # ----------------------------------------------------------------------
+    # 3. Aesthetics and Output
+    # ----------------------------------------------------------------------
+    
+    ax.set_title(f'1D Diffusion Equation (N={N}): Evolution to Steady State')
+    ax.set_xlabel('Spatial Coordinate $x$')
+    ax.set_ylabel('Solution $u(x, t)$')
+    ax.legend()
+    ax.grid(True, linestyle='--', alpha=0.6)
+    
+    # Set y-limits based on your ICs (1 to -1 for inner domain, 0 to 100 for BCs/ghost cells)
+    # The plot should focus on the domain 0 < x < 1
+    ax.set_xlim(0, 1.0) 
+    ax.set_ylim(-1.5, 101.5) # Extended range to clearly show the final profile
+
+    # Save the plot
+    output_png_file = f'Diffusion_N{N}_Evolution.png'
+    plt.savefig(output_png_file, dpi=300)
+    print(f"\n✅ Plot saved to {output_png_file}")
+    
+    # If you wanted to include the solution for N=128 on the same plot, 
+    # you would adjust the function to take a list of N values.
+    
+    
+if __name__ == '__main__':
+    # Run the visualization for the N=32 case first
+    visualize_diffusion_case(N=32)
+
+    # Note: To visualize the N=128 case, you would uncomment this line 
+    # after updating the N=128 file name in the visualize_diffusion_case function:
+    # visualize_diffusion_case(N=128)

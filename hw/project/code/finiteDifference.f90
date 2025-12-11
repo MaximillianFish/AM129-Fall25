@@ -36,20 +36,43 @@ contains
 
 
 
-  ! advection: Upwind Scheme (equation 1.30)
-  subroutine update_advection_upwind(u, u_new)
-    real(fp), intent(in) :: u(0:N+1)
-    real(fp), intent(out) :: u_new(0:N+1)
-    integer :: i
-    real(fp) :: courant
+    ! advection: Upwind Scheme (equation 1.30)
+    subroutine update_advection_upwind(u, u_new)
+        real(fp), intent(in) :: u(0:N+1)
+        real(fp), intent(out) :: u_new(0:N+1)
+        integer :: i
+        real(fp) :: courant
 
-    courant = (a_velocity * dt) / dx 
+        courant = (a_velocity * dt) / dx 
 
-    do i = 1, N
-       !forward time backward space
-       u_new(i) = u(i) - courant * (u(i) - u(i-1)) !this is equation 1.30
-    end do
-  end subroutine update_advection_upwind
+        do i = 1, N
+        !forward time backward space
+        u_new(i) = u(i) - courant * (u(i) - u(i-1)) !this is equation 1.30
+        end do
+    end subroutine update_advection_upwind
+
+
+    ! advection: Centered (equation 1.32)
+    subroutine update_advection_backward(u, u_new)
+        real(fp), intent(in) :: u(0:N+1)
+        real(fp), intent(out) :: u_new(0:N+1)
+        integer :: i
+        real(fp) :: courant
+
+        ! Cr = a * dt / dx
+        courant = (a_velocity * dt) / dx
+
+        do i = 1, N
+        ! FTFS (Forward Time, Forward Space)
+        ! Spatial derivative approximated by (u(i+1) - u(i)) / dx
+        u_new(i) = u(i) - courant * (u(i+1) - u(i))
+        end do
+    end subroutine update_advection_backward
+
+
+
+
+
 
   ! apply boundary conditions
   subroutine apply_BCs(u, is_periodic)

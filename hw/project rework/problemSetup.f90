@@ -19,6 +19,7 @@ module problemSetup
     integer :: smoothOrDiscontinuousForKappaEq0 !user picks which IC they want for advection situation. 0 for smooth, 1 for disconinuous
 
     real(fp), allocatable :: u(:) !u(pos). Current solution (heat graph per location)
+    real(fp), allocatable :: u_prev(:) !previous solution, needed for steady state check
     real(fp), allocatable :: u_next(:) !next solution (what the heat graph per location will be)
     real(fp), allocatable :: x(:) !cord location x(time)
 
@@ -44,10 +45,33 @@ subroutine initialize(num_rod_pieces)
     !set size of chunks
     dx = 1.0/(N*1.0) !u is a rod of length 1 for simplicity
     
+
+
+
+!###############################################
+
+
+
     !impose chunks onto x(pos) array. This is the center points. Break points are 0.5*dx to the left or right
     do i = 0, N+1
         x(i) = ((i*1.0)+(0.5*dx))
     end do
+
+
+    !impose chunks onto x(pos) array. This is the center points. 
+    !corrected: x(i) is center of cell i. x(1)=0.5*dx, x(N)=(N-0.5)*dx
+    do i = 1, N
+        x(i) = (i*1.0 - 0.5_fp)*dx
+    end do
+    !set ghost cell cords
+    x(0) = -0.5_fp * dx
+    x(N+1) = (N + 0.5_fp) * dx
+
+
+!################################################# Which to go with????
+
+
+
 
     !deal with CFL conditions
     if(kappa == 0.0) then !advection situation. IC's described in equation 2.8
@@ -55,7 +79,7 @@ subroutine initialize(num_rod_pieces)
         !check for type of condition user requests
         if(smoothOrDiscontinuousForKappaEq0==0) then !smooth condition, sin wave
             do i=1, N
-                u(i) = sin(2.0*pi*i)
+                u(i) = sin(2.0*pi*x(i))
             end do
         else if (smoothOrDiscontinuousForKappaEq0==1) then !discontinuous condtion, piece wise
             do i=1, N
@@ -73,14 +97,14 @@ subroutine initialize(num_rod_pieces)
         u(N+1) = u(1)
     end if
 
-
+!########################################################################################################################################################
     if(kappa > 0.0) then !diffusion case. IC's described at equation 1.38
         dt = (cfl*(dx**2)) / (kappa*2.0)
         do i=1,N
             if(i<(N/2.0)) then
                 u(i) = 1 !first half of the rod is 1
             end if
-
+!##################################################################. What are the actual initial conditions. Bounds and IC conflict################################################################
             if(i>(N/2.0)) then
                 u(i) = -1 !second half of the rod is -1
             end if
@@ -88,15 +112,22 @@ subroutine initialize(num_rod_pieces)
         !impose boundry conditions. Found at equations 2.4
         u(:) = 0.0
         u(N+1) = 100.0
-    end if
+    end if !###############################################################################################################################
 
     if(kappa < 0.0) then !user input invalid number
         print *, "ERROR: Invlaid kappa value inside init file. Your value of: ", kappa, "is too low"
     end if
 
-
+    u_next = u
 
     end subroutine initialize
+
+    subroutine cleanup()
+        if (allocated(u)) deallocate(u)
+        if (allocated(u_next)) deallocate(u_next)
+        if (allocated(u_prev)) deallocate(u_prev)
+        if (allocated(x)) deallocate(x)
+    end subroutine cleanup
 
 end module problemSetup
 

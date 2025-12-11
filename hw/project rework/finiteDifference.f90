@@ -16,6 +16,25 @@ module finiteDifference
     implicit none
 
 contains
+
+        !ghost cell routine for Dirichlet BCs (diffusion)
+        !boundary conditions: u(0) = 0 and u(N+1) = 100
+        subroutine apply_dirichlet_BCs(u)
+            real(fp), intent(inout) :: u(0:N+1)
+            u(0) = 0.0 !set left ghost cell (u_0)
+            u(N+1) = 100.0 !set right ghost cell (u_{N+1})
+        end subroutine apply_dirichlet_BCs
+
+        !ghost cell routine for periodic BCs (advection)
+        !boundary conditions: u(0) = u(N) and u(N+1) = u(1)
+        subroutine apply_periodic_BCs(u)
+            real(fp), intent(inout) :: u(0:N+1)
+            u(0) = u(N) !set left ghost cell (u_0) equal to the right domain cell (u_N)
+            u(N+1) = u(1) !set right ghost cell (u_{N+1}) equal to the first domain cell (u_1)
+        end subroutine apply_periodic_BCs
+
+
+
     subroutine diffusion_solver(u, u_new) !using equation 2.3.
         !##############################################################################
         ! SHOULD I USE ONE OF THE 1.30's?? HOW?

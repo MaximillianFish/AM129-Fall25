@@ -72,7 +72,7 @@ contains
     ! This converts (pos(:,2) - pos(:,1)) to a unit vector
 
     force = G * mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
-    !force = mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
+    ! force = mass(1)*mass(2)*(pos(:,2) - pos(:,1))/dist**3
 
     !force on particle 2 is -force
 

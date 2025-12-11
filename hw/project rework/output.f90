@@ -1,43 +1,29 @@
 ! This writes the solution out to disc
 
 module output
-    use utility, only : fp
+    use utility
     implicit none
 
-    private
-    public :: write_sol
+    public :: write_data
 
 contains
 
-    subroutine write_sol(filename, x, u, N)
-        character(len=*), intent(in) :: filename
+    subroutine write_data(filename, x, u, N) !taken and modified from homework 3
+        character(len=*), intent(in) :: fileName
         real(fp), intent(in) :: x(0:N+1)
         real(fp), intent(in) :: u(0:N+1)
         integer, intent(in) :: N
-        
-        integer :: i, unit_num, io_status
 
-        ! arbitrary unit number
-        unit_num = 20 
+        integer :: i, file_num
+        file_num = 20
 
-        open(unit=unit_num, file=filename, status='replace', action='write', iostat=io_status)
-        
-        if (io_status /= 0) then
-            print *, "Error: Could not open file: ", filename
-            return
-        end if
-
-        ! write header
-        ! write(unit_num, *) "# X, U"
-
-        ! write data: Interior points only (1 to N)
-        ! if you want to see ghost cells, change loop to 0, N+1
+        open (unit=file_num, file=fileName, status="replace")
         do i = 1, N
-            write(unit_num, *) x(i), u(i)
+            write (file_num, *) x(i), u(i)
         end do
+        close (20)
+    end subroutine write_data
 
-        close(unit_num)
-        
-    end subroutine write_sol
+
 
 end module output

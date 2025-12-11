@@ -1,5 +1,4 @@
-! This holds and updates the solution respecting the grid and boundary condition modules.
-! Computation
+!This is the computation part
 
 ! Role: Holds the numerical schemes and boundary updates.
 ! What goes inside:
@@ -12,59 +11,61 @@
 
 
 module finiteDifference
-  use utility, only : fp
-  use problemSetup, only : N, dx, dt, kappa, a_velocity
-  implicit none
+    use utility
+    use problemSetup
+    implicit none
 
 contains
+    subroutine diffusion_solver(u, u_new) !using equation 2.3.
+        !##############################################################################
+        ! SHOULD I USE ONE OF THE 1.30's?? HOW?
+        !##############################################################################
+        real(fp), intent(in) :: u(0:N+1) !current heat at time, known
+        real(fp), intent(out) :: u_new(0:N+1) !future heat at time+1, what we solve for
+        integer :: i !used for do loops
 
-  ! diffusion solver (equation 1.22 / 2.3)
-  subroutine update_diffusion(u, u_new)
-    real(fp), intent(in) :: u(0:N+1)
-    real(fp), intent(out) :: u_new(0:N+1)
-    real(fp) :: alpha
-    integer :: i
-
-
-    alpha = (kappa * dt) / (dx**2)
-
-    do i = 1, N
-       u_new(i) = u(i) + alpha * (u(i+1) - 2.0*u(i) + u(i-1)) !this is equation 1.22 which is also eqt 2.3
-       !init conditions for this are listed at 2.4, they are u_0(x) = 0 for everything except 100 when x=1 
-    end do
-  end subroutine update_diffusion
+        do i=1,N
+            u_new(i) = u(i) + kappa*dt*(u(i+1)-2.0*u(i)+u(i-1))/(dx**2) !this is equation 2.3
+        end do
+    end subroutine diffusion_solver
 
 
+    subroutine advection_solver_UPWIND(u, u_new) !using equation 1.30
+        real(fp), intent(in) :: u(0:N+1) !future heat at time+1, what we solve for
+        real(fp), intent(out) :: u_new(0:N+1) !current heat at time, known
+        integer :: i !used for do loops
 
-  ! advection: Upwind Scheme (equation 1.30)
-  subroutine update_advection_upwind(u, u_new)
-    real(fp), intent(in) :: u(0:N+1)
-    real(fp), intent(out) :: u_new(0:N+1)
-    integer :: i
-    real(fp) :: courant
+        do i=1,N
+            u_new(i) = u(i) - adv_vel*dt*(u(i)-u(i-1))/dx !this is equation 1.30
+        end do
+    end subroutine advection_solver_UPWIND
 
-    courant = (a_velocity * dt) / dx 
 
-    do i = 1, N
-       !forward time backward space
-       u_new(i) = u(i) - courant * (u(i) - u(i-1)) !this is equation 1.30
-    end do
-  end subroutine update_advection_upwind
+    subroutine advection_solver_CENTERED(u, u_new) !using equation 1.32
+        real(fp), intent(in) :: u(0:N+1) !future heat at time+1, what we solve for
+        real(fp), intent(out) :: u_new(0:N+1) !current heat at time, known
+        integer :: i !used for do loops
 
-  ! apply boundary conditions
-  subroutine apply_BCs(u, is_periodic)
-    real(fp), intent(inout) :: u(0:N+1)
-    logical, intent(in) :: is_periodic
+        do i=1,N
+            u_new(i) = u(i) - adv_vel*dt*(u(i+1)-u(i-1))/(2.0*dx) !this is equation 1.32
+        end do
+    end subroutine advection_solver_CENTERED
 
-    if (is_periodic) then
-       ! periodic (for advection situations)
-       u(0) = u(N) !left ghost wraps to Right interior
-       u(N+1) = u(1) !right ghost wraps to Left interior
-    else
-       ! dirichlet (for diffusion. 0 at left, 100 at right)
-       u(0) = 0.0
-       u(N+1) = 100.0
-    end if
-  end subroutine apply_BCs
+
+    subroutine advection_solver_LAX_WENDROF(u, u_new) !using equation 1.35
+        real(fp), intent(in) :: u(0:N+1) !future heat at time+1, what we solve for
+        real(fp), intent(out) :: u_new(0:N+1) !current heat at time, known
+        integer :: i !used for do loops
+
+        do i=1,N
+            u_new(i) = u(i) - adv_vel*dt*(u(i+1)-u(i-1))/(2.0*dx) + &
+            (1.0/2.0)*((adv_vel*dt/dx)**2)*(u(i+1)-2.0*u(i)+u(i-1)) !this is equation 1.35
+        end do
+    end subroutine advection_solver_LAX_WENDROF
+
+
+
+
+
 
 end module finiteDifference

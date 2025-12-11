@@ -1,78 +1,102 @@
-! This reads an initialization file using functions defined inside of read_initFile.f90,
-! and sets any needed parameters as well as the initial conditions. This file is not written for
-! you, but feel free to check out the problemSetup.f90 files for projects A and B for inspiration
-! if you get stuck.
+! reads from the init file
+! sets needed params and initial conditions
 
-! read an init file using functions defined inside of read_initFile.f90, 
-! and set needed parameters as well as the initial conditions
-
-! Grid Initialization: You need to add code here to allocate the arrays for $x$ and $u$.
-! Initial Conditions: Sets the value of u(x, 0) based on the problem:
-    ! Diffusion: 0 F everywhere except 100 F at x=1.
-    ! Advection: Either a sine wave or the discontinuous "step" function.
 
 module problemSetup
-    use utility, only : fp, pi
+    use utility
     use read_initFile
     implicit none
 
-    ! gloabl data
-    integer :: N !grid size
-    real(fp) :: dx, dt !grid spacing and time step
-    real(fp) :: cfl, kappa, tmax
-    real(fp) :: a_velocity = 1.0 !advection velocity
 
-    real(fp), allocatable :: u(:) !current solution (n)
-    real(fp), allocatable :: u_new(:) !next solution (n+1)
-    real(fp), allocatable :: x(:) !coordinate locations
+    !global data
+    integer :: N !amount of pieces the rod has
+    real(fp) :: dx !space between pieces
+    real(fp) :: dt !size of each step of time
+    real(fp) :: cfl !cfl is #############################################
+    real(fp) :: kappa !constant diffusion coefficien, kappa<0
+    real(fp) :: tmax !final time until system is steady
+    real(fp) :: adv_vel = 1.0 !advection velocity. Its constant
+    integer :: smoothOrDiscontinuousForKappaEq0 !user picks which IC they want for advection situation. 0 for smooth, 1 for disconinuous
+
+    real(fp), allocatable :: u(:) !u(pos). Current solution (heat graph per location)
+    real(fp), allocatable :: u_next(:) !next solution (what the heat graph per location will be)
+    real(fp), allocatable :: x(:) !cord location x(time)
 
 contains
 
-    subroutine initialize(num_grid_points)
-        integer, intent(in) :: num_grid_points
-        integer :: i
-        
-        N = num_grid_points
-        
-        ! read params from init file
-        cfl = read_initFileReal("simulation.init", 'cfl')
-        kappa = read_initFileReal("simulation.init", 'kappa')
-        tmax = read_initFileReal("simulation.init", 'tmax')
+subroutine initialize(num_rod_pieces)
+    integer, intent(in) :: num_rod_pieces
+    integer :: i !used in do loop later
 
-        ! allocate arrays with ghost cells (0 to N+1)
-        allocate(u(0:N+1), u_new(0:N+1), x(0:N+1))
+    N = num_rod_pieces
 
-        ! calculate dx size
-        dx = 1.0_fp / real(N, fp) 
+    ! read params from init file
+    cfl = read_initFileReal("simulation.init", 'cfl')
+    kappa = read_initFileReal("simulation.init", 'kappa')
+    tmax = read_initFileReal("simulation.init", 'tmax')
+    smoothOrDiscontinuousForKappaEq0 = read_initFileInt("simulation.init", 'smoothOrDiscontinuousForKappaEq0')
 
-        ! initialize grid coordinates
-        do i = 0, N+1
-        x(i) = (real(i, fp) - 0.5_fp) * dx
-        end do
+    !allocate arrays
+    allocate(u(0:N+1)) !u is now a rod that has boundries 0 and N+1. Assume len=1 for dx part
+    allocate(u_next(0:N+1)) !same as u, will just be used differently
+    allocate(x(0:N+1)) !all center locations of pieces
 
-        ! initialize u with 0.0 (or specific ICs)
-        u = 0.0_fp
-        
-        ! Note: will need to add logic here to switch between 
-        ! the Diffusion IC (Part 2.1.2) and Advection ICs (Part 2.1.3)
-        
+    !set size of chunks
+    dx = 1.0/(N*1.0) !u is a rod of length 1 for simplicity
+    
+    !impose chunks onto x(pos) array. This is the center points. Break points are 0.5*dx to the left or right
+    do i = 0, N+1
+        x(i) = ((i*1.0)+(0.5*dx))
+    end do
 
-        if (kappa == 0.0_fp) then
-            ! ADVECTION IC: Sine Wave (for periodic BCs)
-            ! u(x, 0) = sin(2*pi*x)
-            do i = 1, N
-                u(i) = sin(2.0_fp * pi * x(i))
+    !deal with CFL conditions
+    if(kappa == 0.0) then !advection situation. IC's described in equation 2.8
+        dt = cfl*dx/abs(adv_vel)
+        !check for type of condition user requests
+        if(smoothOrDiscontinuousForKappaEq0==0) then !smooth condition, sin wave
+            do i=1, N
+                u(i) = sin(2.0*pi*i)
             end do
-            print *, "Initialized for ADVECTION (Sine Wave)"
-            else
-                ! DIFFUSION IC: Spike (0 everywhere except 100 F at x=1)
-                u = 0.0_fp
-                u(N) = 100.0_fp 
-                print *, "Initialized for DIFFUSION (Spike at x=1)"
+        else if (smoothOrDiscontinuousForKappaEq0==1) then !discontinuous condtion, piece wise
+            do i=1, N
+                if((i*1.0)<(N/3.0) .or. (i*1.0)>(2.0*N/3.0)) then
+                    u(i) = -1
+                else
+                    u(i) = 1
+                end if
+            end do
+        else
+            print *, "Invalid input for smoothOrDiscontinuousForKappaEq0 in the init file. Must be 0 or 1"
         end if
+        !impose boundry conditions. Found at equations 2.9 and 2.10
+        u(0) = u(N)
+        u(N+1) = u(1)
+    end if
 
 
-  end subroutine initialize
+    if(kappa > 0.0) then !diffusion case. IC's described at equation 1.38
+        dt = (cfl*(dx**2)) / (kappa*2.0)
+        do i=1,N
+            if(i<(N/2.0)) then
+                u(i) = 1 !first half of the rod is 1
+            end if
 
+            if(i>(N/2.0)) then
+                u(i) = -1 !second half of the rod is -1
+            end if
+        end do
+        !impose boundry conditions. Found at equations 2.4
+        u(:) = 0.0
+        u(N+1) = 100.0
+    end if
+
+    if(kappa < 0.0) then !user input invalid number
+        print *, "ERROR: Invlaid kappa value inside init file. Your value of: ", kappa, "is too low"
+    end if
+
+
+
+    end subroutine initialize
 
 end module problemSetup
+

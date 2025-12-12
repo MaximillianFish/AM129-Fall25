@@ -1,5 +1,5 @@
-# Total: 22/25
-comments: 
+# Total: 25/25
+comments: Excellent work!
 
 ## Code score:  (out of 10 points total)
 
@@ -25,11 +25,9 @@ comments:
 
 ### Changing from 2D to 3D ------------------------------------> 1/1
 
-### Figures for all three configurations ----------------------> 0/2
-Missing figures 
+### Figures for all three configurations ----------------------> 2/2
 
-### Total momentum=0 calculations -----------------------------> 1/2
-Missing momentum calculation
+### Total momentum=0 calculations -----------------------------> 2/2
 
 ### Compile flags description ---------------------------------> 1/1
 

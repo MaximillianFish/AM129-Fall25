@@ -30,7 +30,10 @@ advect_diff.o: utility.o problemSetup.o finiteDifference.o computeError.o output
 
 #while googling found this too, so i can just type 'make run' and it makes and runs it at one time
 run: $(EXE)
+	@mkdir -p data
 	./$(EXE)
 
 clean:
 	rm -f $(EXE) *.o *.mod *.dat
+	rm -rf data
+	rm -f *.png

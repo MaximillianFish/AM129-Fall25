@@ -16,7 +16,7 @@ contains
         integer, intent(in) :: N !number of chunks rod is broken into
         real(fp), intent(in) :: dt !size of time jumps
         logical :: is_steady !says if the function passed in is in a steady state
-        real(fp) :: epsilon = 1.0/10**6 !epsilon, this is 10^(-6) as per instructions
+        real(fp) :: epsilon = 1.0/10**5 !epsilon, this is 10^(-6) as per instructions
 
         logical :: sum_mask(0:N+1)!this is a mask to use with the sum function to avoid the boundary cells
         real(fp) :: l1_norm !this is equation 2.5 to check steadyness

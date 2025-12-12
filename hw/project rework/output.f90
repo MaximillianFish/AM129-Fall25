@@ -33,8 +33,8 @@ contains
         character(len=*), intent(in) :: problem_name, iteration_string
         character(len=100) :: filename_str
 
-        write(filename_str, '(A, A, I0, A, A, A)') &
-             'output_', trim(problem_name), N, '_t', trim(iteration_string), '.dat'
+        write(filename_str, '(A, A, A, I0, A, A, A)') &
+             'data/', 'output_', trim(problem_name), N, '_t', trim(iteration_string), '.dat'
         
         print *, "Writing solution at t/tmax=", t/tmax, " to file: ", trim(filename_str)
         call write_data(trim(filename_str), x, u, N)

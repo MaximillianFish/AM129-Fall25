@@ -1,0 +1,56 @@
+Project B: Advection Diffusion
+Grades and Feedback
+
+# Total out of 30: 26
+
+
+# Fortran code score (out of 15 points total): 14
+  * Code compiles without issue via makefile ----------> score (out of 2): 2
+    and executable runs without errors
+  
+  * ICs and BCs set correctly for each problem type ---> score (out of 2): 2
+
+  * Diffusion runs to a-priori unknown final time -----> score (out of 2): 2
+
+  * FTBS, FTCS, LW all present and working ------------> score (out of 4): 3
+      FTCS not quite working.
+    
+  * Code reads from an input file which ---------------> score (out of 2): 1
+    also means that allocate/deallocate must
+    be used correctly
+      You didn't read N in from an input file 
+      and so you didn't allocate any data. This is
+      honestly fine, but we would have liked to see
+      you use this functionality.
+      
+  * Code produces usable output files -----------------> score (out of 1): 1
+
+
+# Python code score (out of 5 points total): 5
+  * Reads in data file(s) to a numpy array ------------> score (out of 2): 2
+  
+  * Slices out needed columns from the numpy array ----> score (out of 2): 2
+  
+  * Produces at least one figure ----------------------> score (out of 1): 1
+
+
+# Report score (out of 10 points total): 7
+  * Project summarized and explained ------------------> score (out of 2): 2
+  
+  * Description of finite difference formulas ---------> score (out of 2): 2
+    and time updates
+
+  * Times to steady state in diffusion reported -------> score (out of 1): 0
+  
+  * Analytic stopping time for advection present ------> score (out of 1): 0
+  
+  * Broad discussion of CFL and what happens when -----> score (out of 2): 1
+    it isn't respected
+      You didn't really explore this (i.e. what happens when
+      cfl>1)
+      
+  * All plots present ---------------------------------> score (out of 2): 2
+  
+
+# Advection+diffusion extra credit (out of 5 points total): 
+

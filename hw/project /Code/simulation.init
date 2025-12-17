@@ -1,0 +1,4 @@
+cfl = 0.9
+kappa = 0.0
+tmax = 5.0
+smoothOrDiscontinuousForKappaEq0 = 1

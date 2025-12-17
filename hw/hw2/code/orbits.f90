@@ -8,7 +8,7 @@ program orbits
 
   implicit none
   
-  integer, parameter :: nSteps = 100000  ! Number of time steps to use
+  integer, parameter :: nSteps = 10000  ! Number of time steps to use
   integer :: nT                        ! Loop variable for time updates
   !!! Step 1
 
@@ -30,7 +30,7 @@ program orbits
 
 
   !tFinal = 50
-  tFinal = 3.156e7_fp*100.0_fp !one year in seconds
+   tFinal = 3.156e7_fp*100.0_fp !one year in seconds
   dt = tFinal/nSteps;
 
   call set_ics()
@@ -56,16 +56,19 @@ contains
     sunMass   = 1.9891e30_fp !km
     earthDistance = 1.496e11_fp !m
     earthSpeed = 2.978e4_fp !m/s
-    !tFinal = 3.156e7_fp !one year in seconds
+    tFinal = 3.156e7_fp !one year in seconds
 
-    mass = (/sunMass,earthMass/)
-    !mass = (/1.0_fp,0.01_fp/)
+     mass = (/sunMass,earthMass/)
+    ! mass = (/1.0_fp,0.01_fp/)
+
     
 
     
     ! First particle position and momentum
     pos(:,1,1) = (/0.0_fp,0.0_fp/)
     mom(:,1,1) = mass(1)*(/0.0_fp,0.0_fp/)
+
+
 
     
     ! Second particle position and momentum

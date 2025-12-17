@@ -1,0 +1,2 @@
+hello, my file name is foo1.txt
+Happy Thanksgiving from the file name foo*.txtHappy Thanksgiving from the file name foo*.txtHappy Thanksgiving from the file name foo*.txt
